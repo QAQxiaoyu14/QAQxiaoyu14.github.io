@@ -116,7 +116,7 @@
   .track{display:flex;transition:transform .55s cubic-bezier(.22,.9,.28,1);will-change:transform}
   .slide{flex:0 0 100%;display:flex;flex-direction:column;align-items:center;padding:10px 0 34px}
   .slide img{width:min(400px,86vw);display:block;user-select:none;-webkit-user-drag:none;border-radius:36px}
-  .slide .cap{width:min(400px,86vw);padding:0 6px 22px}
+  .slide .cap{width:min(400px,86vw);padding:0 6px 22px;min-height:196px;box-sizing:border-box}
   .slide .cap .brand2{color:var(--blue);font-weight:800;font-size:17px;margin-bottom:8px}
   .slide .cap h3{font-size:31px;font-weight:600;line-height:1.35;letter-spacing:.5px}
   .slide .cap p{font-size:15px;color:#4b5265;margin-top:9px;line-height:1.65}
@@ -200,13 +200,13 @@
     else if(index===N+1){index=1;render(false)}
   });
   // swipe / drag
-  var startX=null;
+  var startX=null,userStopped=false;
   viewport.addEventListener('pointerdown',function(e){startX=e.clientX});
   viewport.addEventListener('pointerup',function(e){
     if(startX===null)return;
     var dx=e.clientX-startX;startX=null;
-    if(dx<-40){next();restart(5000)}
-    else if(dx>40){prev();restart(5000)}
+    if(dx<-40){userStopped=true;clearInterval(timer);next()}
+    else if(dx>40){userStopped=true;clearInterval(timer);prev()}
   });
   viewport.addEventListener('pointercancel',function(){startX=null});
   function restart(delay){
@@ -215,7 +215,7 @@
     if(delay&&delay>5000){setTimeout(function(){clearInterval(timer);timer=setInterval(next,5000)},delay)}
   }
   document.getElementById('album').addEventListener('mouseenter',function(){clearInterval(timer)});
-  document.getElementById('album').addEventListener('mouseleave',function(){restart(5000)});
+  document.getElementById('album').addEventListener('mouseleave',function(){if(!userStopped)restart(5000)});
   render(false);restart(5000);
 })();
 </script>
