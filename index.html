@@ -322,6 +322,12 @@
   .footer-links a { text-decoration: none; font-size: 16.5px; padding: 6px 2px; color: #344054; }
   .footer-links a:hover, .footer-links a:focus-visible { color: #1d5fd6; }
   .footer-copy { margin: 34px 0 0; color: #98a2b3; font-size: 14px; }
+  .footer-scan { text-align: center; padding-bottom: 30px; margin-bottom: 30px; border-bottom: 1px solid #e8eaed; }
+  .footer-scan-title { display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 15px; font-weight: 600; color: #111; }
+  .footer-scan p { font-size: 13.5px; color: #667085; line-height: 1.7; margin: 6px auto 12px; max-width: 560px; }
+  .footer-scan-links { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+  .footer-scan-links a { font-size: 13px; font-weight: 600; color: #111; text-decoration: none; border: 1px solid #ddd; border-radius: 999px; padding: 7px 14px; background: #fff; }
+
 
   .toast {
     position: fixed; left: 50%; bottom: calc(26px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
@@ -1796,6 +1802,14 @@
   </section>
 
   <footer class="site-footer">
+    <div class="footer-scan">
+      <div class="footer-scan-title"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1a9e54" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4.5"/></svg><span data-scan="title">安装包与本站公开扫描 · 0 检出</span></div>
+      <p data-scan="body">2026-12-29，iOS 2.0.15 安装包与本站经 VirusTotal、MetaDefender 公开扫描，均未检出威胁。</p>
+      <div class="footer-scan-links">
+        <a href="https://www.virustotal.com/gui/file/47e039a2ffee3815abcb3793591d2c73f1aeb870967adf4cbebe5d9c04bd244a" target="_blank" rel="noopener"><span data-scan="pkg">安装包报告</span></a>
+        <a href="https://www.virustotal.com/gui/url/99964fbaad57728527144bcc5bb0edf3ac1f06592154adfd5177b8327f0389fd" target="_blank" rel="noopener"><span data-scan="site">本站报告</span></a>
+      </div>
+    </div>
     <div class="footer-row">
       <div class="footer-brand">
         <div class="footer-logo">Benboo</div>
@@ -3394,5 +3408,11 @@ var PRESET_FILE = { name: "会议纪要.docx", size: "86 KB" };
   });
 
 })();</script>
+<script>
+(function(){var l=(navigator.languages&&navigator.languages[0])||navigator.language||"";var t={};
+if(/^ja/i.test(l)){t={title:"インストーラーと本サイトの公開スキャン · 検出 0 件",body:"2026-12-29、iOS 2.0.15 インストーラーと本サイトは VirusTotal と MetaDefender で公開スキャンされ、脅威は検出されませんでした。",pkg:"インストーラーのレポート",site:"本サイトのレポート"};}
+else if(!/^zh/i.test(l)){t={title:"Installer & this site publicly scanned · 0 detections",body:"On 2026-12-29, the iOS 2.0.15 installer and this site were publicly scanned by VirusTotal and MetaDefender with no threats detected.",pkg:"Installer report",site:"Site report"};}
+Object.keys(t).forEach(function(k){var e=document.querySelector('[data-scan="'+k+'"]');if(e)e.textContent=t[k];});})();
+</script>
 </body>
 </html>
